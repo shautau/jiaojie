@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>埃洛 · 个人知识库</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&family=Noto+Sans+SC:wght@400;500&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg: #f2f2f4;
+  --white: #ffffff;
+  --purple: #b197fc;
+  --purpleD: #7c3aed;
+  --purpleL: #ede9fe;
+  --ink: #111111;
+  --ink2: #555555;
+  --ink3: #999999;
+  --black: #111111;
+  --border: #e0e0e6;
+  --r: 12px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 14px; line-height: 1.6; }
+a { color: var(--purpleD); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* TICKER */
+.ticker { background: var(--black); overflow: hidden; padding: 8px 0; }
+.ticker-track { display: flex; white-space: nowrap; animation: tick 30s linear infinite; }
+.ticker-track span { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); padding: 0 28px; }
+.ticker-track span.dot { color: var(--purple); }
+@keyframes tick { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+/* NAV */
+nav { background: var(--white); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 32px; height: 48px; position: sticky; top: 0; z-index: 100; gap: 24px; }
+.nav-brand { font-family: 'Noto Serif SC', serif; font-weight: 300; font-size: 16px; letter-spacing: 0.06em; }
+.nav-brand em { color: var(--purpleD); font-style: normal; }
+.nav-links { display: flex; gap: 4px; }
+.nav-links a { font-size: 12px; color: var(--ink3); padding: 5px 12px; border-radius: 6px; transition: background .15s, color .15s; }
+.nav-links a:hover { background: var(--purpleL); color: var(--purpleD); }
+.nav-right { margin-left: auto; font-family: 'Space Mono', monospace; font-size: 9px; color: var(--ink3); }
+.nav-right b { color: var(--purpleD); font-weight: 400; }
+
+/* HERO */
+.hero { background: var(--white); padding: 56px 40px 48px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+.blob { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(50px); }
+.hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: start; position: relative; z-index: 1; }
+.hero-kicker { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--purpleD); margin-bottom: 16px; }
+.hero-h1 { font-family: 'Noto Serif SC', serif; font-size: clamp(44px, 6vw, 72px); font-weight: 700; line-height: 1.0; letter-spacing: 0.04em; margin-bottom: 20px; }
+.hero-h1 em { color: var(--purpleD); font-style: normal; }
+.hero-desc { font-size: 14px; color: var(--ink2); line-height: 1.8; max-width: 480px; margin-bottom: 28px; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-size: 12px; padding: 5px 14px; border-radius: 999px; border: 1px solid var(--border); color: var(--ink3); }
+.tag-p { background: var(--purpleL); border-color: var(--purple); color: var(--purpleD); }
+.hero-card { background: var(--black); border-radius: var(--r); padding: 24px; color: #fff; position: relative; overflow: hidden; }
+.hc-title { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+.hc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; margin-bottom: 16px; }
+.hc-cell { background: #1a1a2e; padding: 14px 16px; }
+.hc-lbl { font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 4px; }
+.hc-val { font-size: 13px; font-weight: 700; color: #fff; }
+.hc-desc { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.75; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.08); }
+
+/* PAGE */
+.page { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+.section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+.section:last-child { border-bottom: none; }
+.sec-header { margin-bottom: 28px; }
+.sec-num { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--purpleD); margin-bottom: 8px; }
+.sec-title { font-family: 'Noto Serif SC', serif; font-size: clamp(22px, 2.8vw, 32px); font-weight: 700; letter-spacing: 0.05em; line-height: 1.2; }
+.sec-sub { font-size: 13px; color: var(--ink3); margin-top: 6px; font-style: italic; }
+
+/* LAYOUTS */
+.cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cols-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.cols-53 { display: grid; grid-template-columns: 5fr 3fr; gap: 16px; }
+
+/* CARDS */
+.card { background: var(--white); border-radius: var(--r); padding: 24px; border: 1px solid var(--border); }
+.card-purple { background: var(--purpleL); border-color: var(--purple); }
+.card-black { background: var(--black); color: #fff; border-color: var(--black); }
+.card-sm { padding: 16px 18px; }
+.card-label { font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink3); margin-bottom: 12px; }
+.card-label.purple { color: var(--purpleD); }
+.card-label.white { color: rgba(255,255,255,0.35); }
+.card-title { font-family: 'Noto Serif SC', serif; font-size: 16px; font-weight: 500; margin-bottom: 10px; letter-spacing: 0.03em; }
+
+/* STEPS */
+.steps { display: flex; flex-direction: column; }
+.step { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.step:last-child { border-bottom: none; }
+.step-n { font-family: 'Space Mono', monospace; font-size: 9px; font-weight: 700; color: var(--purpleD); width: 22px; flex-shrink: 0; padding-top: 2px; }
+.step-n.red { color: #ef4444; }
+.step-body { flex: 1; }
+.step-t { font-family: 'Noto Serif SC', serif; font-size: 13px; color: var(--ink); margin-bottom: 3px; }
+.step-d { font-size: 12px; color: var(--ink3); line-height: 1.6; }
+.hl { color: var(--purpleD); font-weight: 700; }
+.hl-red { color: #ef4444; font-weight: 700; }
+
+/* LINKS */
+.links { display: flex; flex-direction: column; }
+.lk { display: flex; align-items: center; gap: 10px; padding: 9px 6px; border-radius: 8px; border-bottom: 1px solid var(--border); transition: background .12s; }
+.lk:last-child { border-bottom: none; }
+.lk:hover { background: var(--purpleL); }
+.lk:hover .lk-t { color: var(--purpleD); }
+.lk-icon { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+.lk-body { flex: 1; }
+.lk-t { font-family: 'Noto Serif SC', serif; font-size: 12px; color: var(--ink); transition: color .12s; }
+.lk-d { font-size: 10px; color: var(--ink3); margin-top: 1px; }
+
+/* TABLE */
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.tbl th { font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); text-align: left; padding: 8px 12px 8px 0; border-bottom: 2px solid var(--ink); }
+.tbl td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); color: var(--ink2); vertical-align: top; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl .hi { color: var(--purpleD); font-weight: 700; }
+
+/* RHYTHM */
+.rhythm { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.rg-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); padding: 20px; transition: border-color .15s; }
+.rg-card:hover { border-color: var(--purple); }
+.rg-freq { font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--purpleD); margin-bottom: 10px; }
+.rg-title { font-family: 'Noto Serif SC', serif; font-size: 14px; font-style: italic; margin-bottom: 6px; }
+.rg-desc { font-size: 12px; color: var(--ink3); line-height: 1.6; }
+
+/* NOTE */
+.note { background: var(--purpleL); border-left: 3px solid var(--purpleD); border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 12px; color: var(--ink2); line-height: 1.7; margin-top: 14px; }
+.note strong { color: var(--purpleD); }
+.note.warn { background: #fef3c7; border-color: #f59e0b; }
+.note.warn strong { color: #b45309; }
+
+/* KV */
+.kv { display: flex; flex-direction: column; }
+.kv-row { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.kv-row:last-child { border-bottom: none; }
+.kv-k { font-size: 12px; color: var(--ink3); }
+.kv-v { font-size: 12px; font-weight: 700; color: var(--ink); }
+.kv-v.purple { color: var(--purpleD); }
+
+/* STATS */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+.stat-card { background: var(--black); border-radius: var(--r); padding: 20px 18px; }
+.stat-lbl { font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 6px; }
+.stat-val { font-size: clamp(24px, 3vw, 32px); font-weight: 900; color: var(--purple); line-height: 1; }
+.stat-note { font-size: 10px; color: rgba(255,255,255,0.25); margin-top: 4px; }
+
+/* FOOTER */
+footer { background: var(--black); padding: 40px; }
+.footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+.ft-brand { font-family: 'Noto Serif SC', serif; font-size: 22px; font-weight: 300; color: #fff; margin-bottom: 6px; letter-spacing: 0.06em; }
+.ft-brand em { color: var(--purple); font-style: normal; }
+.ft-sub { font-size: 12px; color: rgba(255,255,255,0.3); }
+.ft-lbl { font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 12px; }
+.ft-body { font-size: 12px; color: rgba(255,255,255,0.35); line-height: 2; }
+.ft-body a { color: rgba(255,255,255,0.35); }
+.ft-body a:hover { color: var(--purple); }
+
+.gap { height: 14px; }
+code { font-family: 'Space Mono', monospace; font-size: 11px; background: var(--bg); padding: 1px 6px; border-radius: 4px; color: var(--purpleD); }
+
+@media(max-width:768px) {
+  .hero-inner, .cols-2, .cols-3, .cols-53 { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .rhythm { grid-template-columns: 1fr 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .page { padding: 0 16px; }
+  .hero { padding: 32px 16px 28px; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>监管合规</span><span class="dot">◆</span>
+    <span>约谈整改</span><span class="dot">◆</span>
+    <span>举报中心</span><span class="dot">◆</span>
+    <span>正能量活动</span><span class="dot">◆</span>
+    <span>公文写作</span><span class="dot">◆</span>
+    <span>日报周报</span><span class="dot">◆</span>
+    <span>工具系统</span><span class="dot">◆</span>
+    <span>KNOWLEDGE BASE</span><span class="dot">◆</span>
+    <span>监管合规</span><span class="dot">◆</span>
+    <span>约谈整改</span><span class="dot">◆</span>
+    <span>举报中心</span><span class="dot">◆</span>
+    <span>正能量活动</span><span class="dot">◆</span>
+    <span>公文写作</span><span class="dot">◆</span>
+    <span>日报周报</span><span class="dot">◆</span>
+    <span>工具系统</span><span class="dot">◆</span>
+    <span>KNOWLEDGE BASE</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">埃洛<em>_</em>KB</div>
+  <div class="nav-links">
+    <a href="#s1">概览</a>
+    <a href="#s2">监管合规</a>
+    <a href="#s3">工作流程</a>
+    <a href="#s4">文档写作</a>
+    <a href="#s5">工具系统</a>
+  </div>
+  <div class="nav-right">wushaotao@xiaohongshu.com &nbsp;·&nbsp; <b>2026-05-11</b></div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="blob" style="width:700px;height:580px;background:radial-gradient(ellipse at center,#c4b5fd 0%,transparent 60%);top:-220px;right:-160px;opacity:0.82;"></div>
+  <div class="blob" style="width:400px;height:340px;background:radial-gradient(ellipse at center,#a78bfa 0%,transparent 65%);bottom:-120px;left:-80px;opacity:0.6;"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-kicker">/ PERSONAL KNOWLEDGE BASE · 2026</div>
+      <div class="hero-h1">个人<br>知识库<em>.</em></div>
+      <div class="hero-desc">沉淀工作中用过的、需要用到的所有内容。每次完成任务后自动更新，不需要手动整理。</div>
+      <div class="hero-tags">
+        <span class="tag tag-p">监管合规</span>
+        <span class="tag tag-p">约谈整改</span>
+        <span class="tag tag-p">举报中心</span>
+        <span class="tag">正能量活动</span>
+        <span class="tag">公文写作</span>
+        <span class="tag">日报周报</span>
+        <span class="tag">工具系统</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="blob" style="width:280px;height:220px;background:radial-gradient(ellipse at center,#7c3aed 0%,transparent 70%);top:-80px;right:-60px;opacity:0.82;filter:blur(40px);"></div>
+      <div class="hc-title">KB STATUS</div>
+      <div class="hc-grid">
+        <div class="hc-cell"><div class="hc-lbl">文件数</div><div class="hc-val">12</div></div>
+        <div class="hc-cell"><div class="hc-lbl">分类</div><div class="hc-val">7 类</div></div>
+        <div class="hc-cell"><div class="hc-lbl">建立日期</div><div class="hc-val">2026-05-11</div></div>
+        <div class="hc-cell"><div class="hc-lbl">最近更新</div><div class="hc-val">Today</div></div>
+      </div>
+      <div class="hc-desc">自动维护：每次任务完成后自动沉淀，无需手动整理。</div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- 01 概览 -->
+<div class="section" id="s1">
+  <div class="sec-header">
+    <div class="sec-num">01 / OVERVIEW</div>
+    <div class="sec-title">知识库概览</div>
+    <div class="sec-sub">12 个文件 · 7 个分类 · 持续自动更新</div>
+  </div>
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-lbl">监管合规</div>
+      <div class="stat-val">2</div>
+      <div class="stat-note">整改报告 · 处置流程</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">工作流程</div>
+      <div class="stat-val">5</div>
+      <div class="stat-note">日报 · 周会 · 活动 · 举报</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">工具系统</div>
+      <div class="stat-val">3</div>
+      <div class="stat-note">Hi IM · 文档空间 · 看板</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">文档写作</div>
+      <div class="stat-val">1</div>
+      <div class="stat-note">公文格式规范</div>
+    </div>
+  </div>
+  <div class="cols-3">
+    <div class="card card-purple">
+      <div class="card-label purple">REGULATORY</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">①</div>
+          <div class="step-body"><div class="step-t">整改报告</div><div class="step-d">结构规范、历史案例、踩坑记录</div></div>
+        </div>
+        <div class="step">
+          <div class="step-n">②</div>
+          <div class="step-body"><div class="step-t">监管指令处置流程</div><div class="step-d">约谈 → 复盘 → 报告，15天内交付</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">WORKFLOW</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">①</div>
+          <div class="step-body"><div class="step-t">日报 & 周报</div><div class="step-d">存放位置、标题格式、发送规则</div></div>
+        </div>
+        <div class="step">
+          <div class="step-n">②</div>
+          <div class="step-body"><div class="step-t">属地组周会</div><div class="step-d">模板结构、敏感信息处理规则</div></div>
+        </div>
+        <div class="step">
+          <div class="step-n">③</div>
+          <div class="step-body"><div class="step-t">举报中心对接</div><div class="step-d">每日任务、每月报送、年度迎检</div></div>
+        </div>
+        <div class="step">
+          <div class="step-n">④</div>
+          <div class="step-body"><div class="step-t">正能量活动</div><div class="step-d">线上话题 + 清朗开放日 + 传播推送</div></div>
+        </div>
+        <div class="step">
+          <div class="step-n">⑤</div>
+          <div class="step-body"><div class="step-t">周期性任务一览</div><div class="step-d">每日 · 每周 · 每月 · 年度</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">TOOLS & WRITING</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">①</div>
+          <div class="step-body"><div class="step-t">Hi IM 使用记录</div><div class="step-d">发消息方法、群 webhook 地址</div></div>
+        </div>
+        <div class="step">
+          <div class="step-n">②</div>
+          <div class="step-body"><div class="step-t">重要文档空间</div><div class="step-d">spaceId 索引 + 所有重要文档链接</div></div>
+        </div>
+        <div class="step">
+          <div class="step-n">③</div>
+          <div class="step-body"><div class="step-t">看板风格偏好</div><div class="step-d">配色 · 字体 · 布局 · 组件规范</div></div>
+        </div>
+        <div class="step">
+          <div class="step-n">④</div>
+          <div class="step-body"><div class="step-t">公文格式规范</div><div class="step-d">字体 · 字号 · 页边距，来自官方模板</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 02 监管合规 -->
+<div class="section" id="s2">
+  <div class="sec-header">
+    <div class="sec-num">02 / REGULATORY</div>
+    <div class="sec-title">监管合规</div>
+    <div class="sec-sub">约谈整改处置 · 整改报告规范 · 历史案例</div>
+  </div>
+  <div class="cols-53">
+    <div class="card">
+      <div class="card-label">约谈整改标准流程</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n red">01</div>
+          <div class="step-body">
+            <div class="step-t">参加约谈</div>
+            <div class="step-d">整理约谈纪要，<span class="hl">务必记录监管老师原话</span>——处罚点、定性措辞、整改要求，这是写报告的依据。记录到罚单台账。</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">02</div>
+          <div class="step-body">
+            <div class="step-t">内部复盘</div>
+            <div class="step-d">与 TnS、应急、指令团队复盘漏放原因，确认整改措施。</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n red">03</div>
+          <div class="step-body">
+            <div class="step-t">撰写整改报告</div>
+            <div class="step-d">规定时限：<span class="hl-red">15天内</span>交整改报告，同时出具责任人处罚决定。格式要求极严格。</div>
+          </div>
+        </div>
+      </div>
+      <div class="note warn">
+        <strong>⚠️ 重要：</strong>整改报告格式要求极严格。Word 转 Redoc 时绝对不能拆表，表格必须一比一还原。
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card card-sm">
+        <div class="card-label">整改报告结构</div>
+        <div class="kv">
+          <div class="kv-row"><span class="kv-k">① 约谈背景</span><span class="kv-v purple">时间 · 机构 · 原因</span></div>
+          <div class="kv-row"><span class="kv-k">② 漏放原因</span><span class="kv-v">逐条列举 2-4 条</span></div>
+          <div class="kv-row"><span class="kv-k">③ 排查清理</span><span class="kv-v">数量 · 处置方式</span></div>
+          <div class="kv-row"><span class="kv-k">④ 整改措施</span><span class="kv-v">通常 4 条</span></div>
+          <div class="kv-row"><span class="kv-k">⑤ 附件</span><span class="kv-v">违规账号 + 截图</span></div>
+        </div>
+      </div>
+      <div class="card card-sm card-black">
+        <div class="card-label white">重要文档</div>
+        <div class="links">
+          <div class="lk"><div class="lk-icon">📋</div><div class="lk-body"><div class="lk-t" style="color:rgba(255,255,255,0.8)">罚单台账</div><div class="lk-d" style="color:rgba(255,255,255,0.3)">@厚厚 维护</div></div></div>
+          <div class="lk"><div class="lk-icon">📄</div><div class="lk-body"><div class="lk-t" style="color:rgba(255,255,255,0.8)">整改报告模板</div><div class="lk-d" style="color:rgba(255,255,255,0.3)">执法处老师提供</div></div></div>
+          <div class="lk"><div class="lk-icon">📁</div><div class="lk-body"><div class="lk-t" style="color:rgba(255,255,255,0.8)">历史整改报告汇总</div><div class="lk-d" style="color:rgba(255,255,255,0.3)">查子文档</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="gap"></div>
+  <div class="card">
+    <div class="card-label">历史复盘案例</div>
+    <table class="tbl">
+      <thead>
+        <tr><th>文档</th><th>类型</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><a href="https://docs.xiaohongshu.com/doc/0c3cb74eb4d2433985b6c03ba77bb35c">【0225-约谈】炫富</a></td><td class="hi">约谈</td><td>炫富约谈全程记录</td></tr>
+        <tr><td><a href="https://docs.xiaohongshu.com/doc/b21effa0f8de99b08e406198767a6101">【0225-警告】柴静</a></td><td>警告</td><td>柴静相关指令处置</td></tr>
+        <tr><td><a href="https://docs.xiaohongshu.com/doc/328ae8e15b4b1c5c209c7a72b50ed55a">【0323-40w】涉政隐晦信息</a></td><td class="hi">罚单</td><td>涉政罚单约谈记录</td></tr>
+        <tr><td><a href="https://docs.xiaohongshu.com/doc/c0d6afc974c1550c07ef4eba187b44ec">【0323-20w】政绩观模板违规营销</a></td><td class="hi">罚单</td><td>政绩观罚单约谈记录</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 03 工作流程 -->
+<div class="section" id="s3">
+  <div class="sec-header">
+    <div class="sec-num">03 / WORKFLOW</div>
+    <div class="sec-title">工作流程</div>
+    <div class="sec-sub">周期性任务 · 日报周报 · 举报中心 · 正能量活动</div>
+  </div>
+
+  <!-- 周期任务 -->
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-label">周期性任务一览</div>
+    <div class="rhythm">
+      <div class="rg-card">
+        <div class="rg-freq">DAILY</div>
+        <div class="rg-title">举报任务处理</div>
+        <div class="rg-desc">微信群 → Hi 对接群 → 反馈处置结果</div>
+      </div>
+      <div class="rg-card">
+        <div class="rg-freq">DAILY</div>
+        <div class="rg-title">传播推送转发</div>
+        <div class="rg-desc">督促实习生转发"项目推送"群内容到"上，上海去"账号</div>
+      </div>
+      <div class="rg-card">
+        <div class="rg-freq">WEEKLY</div>
+        <div class="rg-title">属地指令组周会</div>
+        <div class="rg-desc">建文档、同步进展、记录 todos，下周追踪</div>
+      </div>
+      <div class="rg-card">
+        <div class="rg-freq">MONTHLY</div>
+        <div class="rg-title">举报数据报送</div>
+        <div class="rg-desc">与举报团队对齐口径，整理后报送属地</div>
+      </div>
+      <div class="rg-card">
+        <div class="rg-freq">ON DEMAND</div>
+        <div class="rg-title">约谈整改报告</div>
+        <div class="rg-desc"><span class="hl-red">15天内</span>交整改报告</div>
+      </div>
+      <div class="rg-card">
+        <div class="rg-freq">ANNUAL</div>
+        <div class="rg-title">清朗浦江开放日</div>
+        <div class="rg-desc">提前 4-6 周开始策划</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols-2" style="margin-bottom:16px;">
+    <!-- 日报周报 -->
+    <div class="card">
+      <div class="card-label">日报 & 周报</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">①</div>
+          <div class="step-body">
+            <div class="step-t">存放位置</div>
+            <div class="step-d">所有日报、周报建为 <a href="https://docs.xiaohongshu.com/doc/6cd45f27110432e4710d2c3c6e396296">父文档</a> 的子文档（2026-05-07起）</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">②</div>
+          <div class="step-body">
+            <div class="step-t">标题格式</div>
+            <div class="step-d">日报：<code>日报 · YYYY-MM-DD</code>，不能用正文第一个标题</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">③</div>
+          <div class="step-body">
+            <div class="step-t">发送规则</div>
+            <div class="step-d">生成后 Hi IM 发链接给 wushaotao，只发链接，<span class="hl-red">周末和节假日不发</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 周会 -->
+    <div class="card">
+      <div class="card-label">属地组周会模板</div>
+      <div class="steps">
+        <div class="step"><div class="step-n">—</div><div class="step-body"><div class="step-t">上周 todos 检视</div></div></div>
+        <div class="step"><div class="step-n">一</div><div class="step-body"><div class="step-t">专项进展</div></div></div>
+        <div class="step"><div class="step-n">二</div><div class="step-body"><div class="step-t">GA 动态</div><div class="step-d">KP 摸排 · 政府接待/会议 · 监管信息同步</div></div></div>
+        <div class="step"><div class="step-n">三</div><div class="step-body"><div class="step-t">业务需求承接</div></div></div>
+        <div class="step"><div class="step-n">四</div><div class="step-body"><div class="step-t">政府项目推进</div></div></div>
+        <div class="step"><div class="step-n">五</div><div class="step-body"><div class="step-t">团队管理建设</div><div class="step-d">含 AI 提效成效</div></div></div>
+      </div>
+      <div class="note warn"><strong>⚠️</strong> 敏感信息（如具体 KP 摸排内容）不要落文档，口头同步即可。</div>
+    </div>
+  </div>
+
+  <!-- 正能量活动 -->
+  <div class="card">
+    <div class="card-label">正能量活动执行流程</div>
+    <div class="cols-53">
+      <div>
+        <div style="font-family:'Noto Serif SC',serif;font-size:13px;font-weight:500;margin-bottom:12px;color:var(--ink)">线上话题活动</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">01</div><div class="step-body"><div class="step-t">活动策划</div><div class="step-d">核心：<span class="hl">平台化表达</span>——把监管主题翻译成用户能共鸣的内容形式</div></div></div>
+          <div class="step"><div class="step-n">02</div><div class="step-body"><div class="step-t">博主邀请约稿</div><div class="step-d">提前至少 2 周，不过度限制创作风格</div></div></div>
+          <div class="step"><div class="step-n">03</div><div class="step-body"><div class="step-t">平台资源位申请</div><div class="step-d">提前 2-3 周走内部审批</div></div></div>
+          <div class="step"><div class="step-n">04</div><div class="step-body"><div class="step-t">薯管家笔记</div><div class="step-d">启动笔记 + 总结笔记，贴近平台调性</div></div></div>
+          <div class="step"><div class="step-n red">05</div><div class="step-body"><div class="step-t">数据整理与报送</div><div class="step-d"><span class="hl">最重要一步</span>——曝光量、阅读量、互动量整理后主动向属地网信办传播处、文旅局报送</div></div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card-sm card-purple">
+          <div class="card-label purple">历史活动</div>
+          <div class="links">
+            <div class="lk"><div class="lk-icon">🎉</div><div class="lk-body"><div class="lk-t">来上海过年·新年沪CanTry</div><div class="lk-d">2026年春节 · 城市宣传</div></div></div>
+            <div class="lk"><div class="lk-icon">🌟</div><div class="lk-body"><div class="lk-t">热烈闪光生活簿</div><div class="lk-d">2025年国庆/九三 · 阅兵宣传</div></div></div>
+            <div class="lk"><div class="lk-icon">📚</div><div class="lk-body"><div class="lk-t">上海书展 · 进博会系列</div><div class="lk-d">2025年 · 城市重大活动节点</div></div></div>
+          </div>
+        </div>
+        <div class="card card-sm">
+          <div class="card-label">清朗浦江开放日关键经验</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">▸</div><div class="step-body"><div class="step-d">互动装置是加分项——抽象治理内容转化为可参与的线下体验</div></div></div>
+            <div class="step"><div class="step-n">▸</div><div class="step-body"><div class="step-d">KP 到场是最重要指标，领导邀请要尽早，由佳宜/厚厚亲自跟进</div></div></div>
+            <div class="step"><div class="step-n">▸</div><div class="step-body"><div class="step-d">活动后向网管处提交书面总结，有助于在月度例会被专项提及</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 04 文档写作 -->
+<div class="section" id="s4">
+  <div class="sec-header">
+    <div class="sec-num">04 / WRITING</div>
+    <div class="sec-title">文档写作</div>
+    <div class="sec-sub">公文格式规范 · 来自官方模板，2026-04-22 验证</div>
+  </div>
+  <div class="cols-2">
+    <div class="card">
+      <div class="card-label">字体规范</div>
+      <table class="tbl">
+        <thead><tr><th>元素</th><th>字体</th><th>字号</th><th>对齐</th></tr></thead>
+        <tbody>
+          <tr><td class="hi">标题</td><td>方正小标宋_GBK</td><td>22pt</td><td>居中</td></tr>
+          <tr><td>正文</td><td>仿宋_GB2312</td><td>16pt</td><td>两端对齐，首行缩进 32pt</td></tr>
+          <tr><td>一级标题</td><td>黑体</td><td>16pt</td><td>左对齐，首行缩进 32pt</td></tr>
+          <tr><td>二级标题</td><td>楷体_GB2312</td><td>16pt</td><td>左对齐，首行缩进 32pt</td></tr>
+          <tr><td>署名/日期</td><td>仿宋_GB2312</td><td>16pt</td><td>右对齐，无缩进</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card card-sm">
+        <div class="card-label">页面规范</div>
+        <div class="kv">
+          <div class="kv-row"><span class="kv-k">行间距</span><span class="kv-v purple">1.5 倍（MULTIPLE）</span></div>
+          <div class="kv-row"><span class="kv-k">上边距</span><span class="kv-v">3.70 cm</span></div>
+          <div class="kv-row"><span class="kv-k">下边距</span><span class="kv-v">3.50 cm</span></div>
+          <div class="kv-row"><span class="kv-k">左右边距</span><span class="kv-v">各 2.80 cm</span></div>
+        </div>
+      </div>
+      <div class="note">
+        <strong>注意：</strong>标题字体的 ascii 和 eastAsia 属性必须<strong>同时</strong>设置，缺一不可，否则格式错乱。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 05 工具系统 -->
+<div class="section" id="s5">
+  <div class="sec-header">
+    <div class="sec-num">05 / TOOLS</div>
+    <div class="sec-title">工具 & 系统</div>
+    <div class="sec-sub">Hi IM · 重要文档空间 · 看板风格</div>
+  </div>
+  <div class="cols-53" style="margin-bottom:16px;">
+    <div class="card">
+      <div class="card-label">重要文档空间</div>
+      <table class="tbl">
+        <thead><tr><th>空间</th><th>用途</th><th>spaceId</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="https://docs.xiaohongshu.com/space/d15f90ca079b7f0096017a9b866c13c5">属地台账文档</a></td>
+            <td>活动方案 · 会议纪要 · 工作台账</td>
+            <td><code>d15f90ca...</code></td>
+          </tr>
+          <tr>
+            <td><a href="https://docs.xiaohongshu.com/space/ae93b0bb7d6b61f7819b721312b3c534">重要文档｜公共事务一部</a></td>
+            <td>约谈记录 · 罚单台账 · 整改材料</td>
+            <td><code>ae93b0bb...</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="gap"></div>
+      <div class="card-label">重要文档快速入口</div>
+      <div class="links">
+        <div class="lk"><div class="lk-icon">📋</div><div class="lk-body"><div class="lk-t"><a href="https://docs.xiaohongshu.com/doc/338c931281aabd82f34f64ee39c2ccda">埃洛工作交接文档</a></div><div class="lk-d">岗位全量交接</div></div></div>
+        <div class="lk"><div class="lk-icon">⚖️</div><div class="lk-body"><div class="lk-t"><a href="https://docs.xiaohongshu.com/doc/38fccc56daef74c875ea5a05731dbe50">罚单台账</a></div><div class="lk-d">@厚厚 维护</div></div></div>
+        <div class="lk"><div class="lk-icon">📝</div><div class="lk-body"><div class="lk-t"><a href="https://docs.xiaohongshu.com/doc/259cb139acec0de674bb66d0e91ce034">整改报告模板</a></div><div class="lk-d">执法处老师提供</div></div></div>
+        <div class="lk"><div class="lk-icon">📚</div><div class="lk-body"><div class="lk-t"><a href="https://docs.xiaohongshu.com/doc/6fc63aedd40e5da8a0de52a9d58d28c0">历史整改报告汇总</a></div><div class="lk-d">查子文档</div></div></div>
+        <div class="lk"><div class="lk-icon">🎯</div><div class="lk-body"><div class="lk-t"><a href="https://docs.xiaohongshu.com/doc/52a9859ae486d43164385cc95056ad80">宣传工作（正向活动归档）</a></div><div class="lk-d">含子文档</div></div></div>
+        <div class="lk"><div class="lk-icon">📊</div><div class="lk-body"><div class="lk-t"><a href="https://docs.xiaohongshu.com/doc/6cd45f27110432e4710d2c3c6e396296">日报/周报存放父文档</a></div><div class="lk-d">shortcutId: 6cd45f27...</div></div></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card card-black">
+        <div class="card-label white">Hi IM 发消息</div>
+        <div class="steps">
+          <div class="step" style="border-color:rgba(255,255,255,0.08)">
+            <div class="step-n" style="color:var(--purple)">✓</div>
+            <div class="step-body">
+              <div class="step-t" style="color:#fff">message 工具</div>
+              <div class="step-d" style="color:rgba(255,255,255,0.45)">channel=hi, target=wushaotao@xiaohongshu.com</div>
+            </div>
+          </div>
+          <div class="step" style="border-color:rgba(255,255,255,0.08)">
+            <div class="step-n" style="color:#ef4444">✗</div>
+            <div class="step-body">
+              <div class="step-t" style="color:#fff">hi im:upload</div>
+              <div class="step-d" style="color:rgba(255,255,255,0.45)">只上传 CDN，不会发到聊天框</div>
+            </div>
+          </div>
+          <div class="step" style="border-color:rgba(255,255,255,0.08)">
+            <div class="step-n" style="color:#ef4444">✗</div>
+            <div class="step-body">
+              <div class="step-t" style="color:#fff">filePath 参数</div>
+              <div class="step-d" style="color:rgba(255,255,255,0.45)">不生效，不要使用</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card card-sm card-purple">
+        <div class="card-label purple">看板部署</div>
+        <div class="kv">
+          <div class="kv-row"><span class="kv-k">平台</span><span class="kv-v purple">GitHub Pages</span></div>
+          <div class="kv-row"><span class="kv-k">账号</span><span class="kv-v">shautau</span></div>
+          <div class="kv-row"><span class="kv-k">域名</span><span class="kv-v">shautau.github.io</span></div>
+          <div class="kv-row"><span class="kv-k">无参考时风格</span><span class="kv-v purple">交接看板同款</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="ft-brand">埃洛<em>_</em>KB</div>
+      <div class="ft-sub">个人知识库 · 自动维护 · 2026</div>
+    </div>
+    <div>
+      <div class="ft-lbl">分类</div>
+      <div class="ft-body">
+        监管合规<br>工作流程<br>文档写作<br>工具系统<br>人员信息
+      </div>
+    </div>
+    <div>
+      <div class="ft-lbl">维护规则</div>
+      <div class="ft-body">
+        每次任务后自动更新<br>
+        一个主题一个文件<br>
+        INDEX.md 记录更新日志
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
